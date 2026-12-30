@@ -9,7 +9,7 @@ A Python utility to work with notes.txt file.
 - Easily write and save notes,
 - Easily delete specific notes,
 - Archive your notes,
-- Export your notes as a single HTML file,
+- Export your notes as HTML, CSV, TSV, or JSON,
 - Find notes using Python regex.
 
 ## Usage
@@ -42,10 +42,23 @@ This will save a text file with all your current notes in a file of the followin
 To export your notes as a single HTML file, use the `-o` flag:
 
 ```bash
-jottyr -o
+jottyr -o html
 ```
 
 The HTML file will be saved in your home directory, and you will see the following output: `HTML file saved to: <path to home>/<iso_date>_notes.html`
+
+To export a JSON array, run:
+
+```bash
+jottyr -o json
+```
+
+This writes `YYYYMMDD_notes.json` in your home directory. Each note keeps its original date or timestamp,
+an `important` flag for the `(*)` marker, and the note text. For example:
+
+```json
+[{"date": "2026-03-02T09:30", "important": true, "content": "call back"}]
+```
 
 To search for a note, use a regular expression with the `-s` flag
 

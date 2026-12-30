@@ -4,6 +4,7 @@
 import os
 import datetime
 import csv
+import json
 import constants
 from pathlib import Path
 
@@ -13,6 +14,8 @@ def note_output(output_format: str) -> None:
     output_format: String that's used to determine output format type.
     """
     match output_format:
+        case "json":
+            json_output()
         case "html":
             html_output()
             print("html")
@@ -25,7 +28,7 @@ def note_output(output_format: str) -> None:
 
 def _create_notes_list() -> list[str]:
     """
-    Helper function for delimiter_output.
+    Read notes for the delimited and JSON exports.
     Opens the notes.txt file and loads in all notes into a list for easy procssing.
     """
     note_lines = None
@@ -33,6 +36,24 @@ def _create_notes_list() -> list[str]:
         note_lines = notes_file.readlines()
     return note_lines
             
+def json_output() -> None:
+    """Save notes as a UTF-8 array in their original order."""
+    notes = []
+    for line in _create_notes_list():
+        if not line.strip():
+            continue
+        important = line.startswith(constants.NOTE_SIGNIFIER)
+        date, content = line.removeprefix(constants.NOTE_SIGNIFIER).rstrip("\n").split("  ", 1)
+        notes.append({"date": date, "important": important, "content": content})
+
+    iso_date = datetime.datetime.now().strftime(constants.ISO_DATE_FILE_FORMAT)
+    destination = Path.home() / f"{iso_date}_notes.json"
+    with destination.open("w", encoding="utf-8") as output:
+        json.dump(notes, output, ensure_ascii=False, indent=2)
+        output.write("\n")
+    print(f"\nJSON file saved to: {destination}")
+
+
 def delimiter_output(delimiter_type: str) -> None:
     """
     Used to convert notes.txt to a delimiter format.

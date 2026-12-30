@@ -31,7 +31,7 @@ if __name__ == "__main__":
                         action=argparse.BooleanOptionalAction,
                         help="Archive the current contents of your notes.txt file.")
     parser.add_argument("-o", "--output", type=str, nargs=1,
-                        help="Convert you notes.txt file into a CSV, TSV, or HTML file.")
+                        help="Convert notes.txt to CSV, TSV, HTML, or JSON.")
 
     args = parser.parse_args()
 
